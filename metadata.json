@@ -1,0 +1,6 @@
+{
+  "name": "Gelato Lab",
+  "description": "Gelato Lab artisan gelato hero featuring a rotating marble lazy-susan flavour carousel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

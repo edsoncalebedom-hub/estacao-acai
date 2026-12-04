@@ -1,0 +1,1790 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ESTAÇÃO AÇAÍ</title>
+    <meta name="description" content="ESTAÇÃO AÇAÍ hero featuring a rotating marble lazy-susan flavour carousel." />
+    <meta property="og:title" content="ESTAÇÃO AÇAÍ" />
+    <meta property="og:description" content="ESTAÇÃO AÇAÍ hero featuring a rotating marble lazy-susan flavour carousel." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Archivo:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --u: 1px;
+        --hs: 760;
+        --bg: #B7D6C2;
+        --ink: #1F3A2B;
+        --copy-top: 400;
+        --title-top: 558;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        min-height: 100%;
+        overflow-x: hidden;
+        background: #FAF9F6;
+        color: #1E1826;
+        font-family: "Archivo", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      .hero {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+        background: #B7D6C2;
+        opacity: 0;
+        transition: opacity 0.6s ease;
+      }
+
+      .hero.ready {
+        opacity: 1;
+      }
+
+      .waves {
+        position: absolute;
+        inset: 0;
+        opacity: 0.5;
+        pointer-events: none;
+        background-repeat: repeat;
+        background-size: calc(120 * var(--u)) calc(28 * var(--u));
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28' viewBox='0 0 120 28'%3E%3Cpath d='M0 14 C 15 4, 30 4, 45 14 S 75 24, 90 14 S 112 6, 120 14' fill='none' stroke='rgba(30,20,50,0.16)' stroke-width='1.1'/%3E%3C/svg%3E");
+      }
+
+      .stage {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: calc(1440 * var(--u));
+        height: calc(900 * var(--u));
+        transform: translate(-50%, -50%);
+      }
+
+      body.portrait .stage {
+        width: calc(390 * var(--u));
+        height: calc(var(--hs) * var(--u));
+      }
+
+      .ring-shadow,
+      .ring {
+        position: absolute;
+        left: 0;
+        top: 0;
+        border-radius: 50%;
+        pointer-events: none;
+        will-change: transform;
+      }
+
+      .ring-shadow {
+        z-index: 1;
+      }
+
+      .ring {
+        z-index: 2;
+        background-repeat: no-repeat;
+        transform-origin: center center;
+      }
+
+      .title {
+        position: absolute;
+        left: calc(190 * var(--u));
+        top: calc(632 * var(--u));
+        z-index: 3;
+        margin: 0;
+        font-family: "Dela Gothic One", sans-serif;
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        color: var(--ink);
+        user-select: none;
+      }
+
+      body.portrait .title {
+        left: 50%;
+        top: calc(var(--title-top) * var(--u));
+        transform: translateX(-50%);
+      }
+
+      .coupe-shadow {
+        position: absolute;
+        left: 0;
+        top: 0;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(25, 12, 45, 0.30) 0%,
+          rgba(25, 12, 45, 0.14) 48%,
+          transparent 70%
+        );
+        pointer-events: none;
+        transform-origin: center center;
+        will-change: transform;
+      }
+
+      .coupe {
+        position: absolute;
+        left: 0;
+        top: 0;
+        display: block;
+        pointer-events: none;
+        user-select: none;
+        transform-origin: center center;
+        will-change: transform;
+      }
+
+      .coupe.silhouette {
+        filter: drop-shadow(0 calc(14 * var(--u)) calc(18 * var(--u)) rgba(25, 12, 45, 0.28));
+      }
+
+      .prop {
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 6;
+        background-repeat: no-repeat;
+        pointer-events: none;
+        transform-origin: center center;
+        filter: drop-shadow(0 calc(6 * var(--u)) calc(8 * var(--u)) rgba(25, 12, 45, 0.22));
+      }
+
+      .eyebrow {
+        position: absolute;
+        left: calc(158 * var(--u));
+        top: calc(455 * var(--u));
+        z-index: 6;
+        display: flex;
+        align-items: center;
+        gap: calc(18 * var(--u));
+        font-family: "Archivo", system-ui, sans-serif;
+        font-weight: 600;
+        font-size: max(9px, calc(15 * var(--u)));
+        line-height: 1;
+        letter-spacing: 0.42em;
+        white-space: nowrap;
+        color: var(--ink);
+        user-select: none;
+      }
+
+      .eyebrow::before,
+      .eyebrow::after {
+        content: "";
+        display: block;
+        width: calc(64 * var(--u));
+        height: calc(1.5 * var(--u));
+        background: currentColor;
+        flex-shrink: 0;
+      }
+
+      .eyebrow::after {
+        margin-left: calc(-6 * var(--u));
+      }
+
+      body.portrait .eyebrow {
+        left: 50%;
+        top: calc(var(--copy-top) * var(--u));
+        transform: translateX(-50%);
+        gap: calc(12 * var(--u));
+        font-size: max(9px, calc(12 * var(--u)));
+      }
+
+      body.portrait .eyebrow::before,
+      body.portrait .eyebrow::after {
+        width: calc(40 * var(--u));
+      }
+
+      body.portrait .eyebrow::after {
+        margin-left: calc(-5 * var(--u));
+      }
+
+      .flavour {
+        position: absolute;
+        left: calc(190 * var(--u));
+        top: calc(497 * var(--u));
+        z-index: 6;
+        margin: 0;
+        font-family: "Archivo", system-ui, sans-serif;
+        font-weight: 700;
+        font-size: max(11px, calc(21 * var(--u)));
+        line-height: 1.28;
+        letter-spacing: 0.2em;
+        color: var(--ink);
+        will-change: transform, opacity;
+      }
+
+      body.portrait .flavour {
+        left: 0;
+        right: 0;
+        top: calc((var(--copy-top) + 30) * var(--u));
+        text-align: center;
+        font-size: max(11px, calc(17 * var(--u)));
+      }
+
+      .buy {
+        position: absolute;
+        left: calc(190 * var(--u));
+        top: calc(572 * var(--u));
+        min-width: calc(156 * var(--u));
+        height: calc(50 * var(--u));
+        z-index: 6;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: calc(8 * var(--u));
+        padding: 0 calc(18 * var(--u));
+        border: calc(2 * var(--u)) solid var(--ink);
+        border-radius: calc(8 * var(--u));
+        background: transparent;
+        font-family: "Archivo", system-ui, sans-serif;
+        font-weight: 600;
+        font-size: max(9px, calc(14 * var(--u)));
+        letter-spacing: 0.2em;
+        text-decoration: none;
+        white-space: nowrap;
+        color: var(--ink);
+        cursor: pointer;
+        transition: background-color 0.25s ease;
+      }
+
+      .buy svg {
+        width: max(12px, calc(16 * var(--u)));
+        height: max(12px, calc(16 * var(--u)));
+        flex-shrink: 0;
+        display: block;
+      }
+
+      .buy:hover {
+        background: var(--ink);
+        color: var(--bg);
+        transition: background-color 0.25s ease, color 0.25s ease;
+      }
+
+      .buy:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+      }
+
+      body.portrait .buy {
+        left: 50%;
+        top: calc((var(--copy-top) + 92) * var(--u));
+        transform: translateX(-50%);
+        min-width: calc(154 * var(--u));
+        height: calc(46 * var(--u));
+        padding: 0 calc(16 * var(--u));
+        gap: calc(7 * var(--u));
+        font-size: max(9px, calc(13 * var(--u)));
+      }
+
+      .vignette {
+        position: absolute;
+        inset: 0;
+        z-index: 15;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse 75% 70% at 50% 45%,
+          transparent 55%,
+          rgba(20, 10, 40, 0.22) 100%
+        );
+      }
+
+      .nav-btn {
+        position: absolute;
+        top: calc(26 * var(--u));
+        width: calc(60 * var(--u));
+        height: calc(60 * var(--u));
+        border: calc(1.5 * var(--u)) solid color-mix(in srgb, #fff 55%, transparent);
+        border-radius: calc(14 * var(--u));
+        background: transparent;
+        color: #fff;
+        z-index: 20;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        cursor: pointer;
+        transition: background-color 0.25s ease;
+      }
+
+      .nav-btn:hover {
+        background: rgba(255, 255, 255, 0.14);
+      }
+
+      .nav-btn:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+      }
+
+      .nav-menu {
+        left: calc(40 * var(--u));
+      }
+
+      .nav-cart {
+        right: calc(40 * var(--u));
+      }
+
+      .nav-btn svg {
+        width: calc(24 * var(--u));
+        height: calc(24 * var(--u));
+        display: block;
+      }
+
+      body.portrait .nav-btn {
+        top: calc(18 * var(--u));
+        width: calc(48 * var(--u));
+        height: calc(48 * var(--u));
+        border-radius: calc(12 * var(--u));
+      }
+
+      body.portrait .nav-menu {
+        left: calc(18 * var(--u));
+      }
+
+      body.portrait .nav-cart {
+        right: calc(18 * var(--u));
+      }
+
+      body.portrait .nav-btn svg {
+        width: calc(21 * var(--u));
+        height: calc(21 * var(--u));
+      }
+
+      .nav-dropdown {
+        position: absolute;
+        top: calc(96 * var(--u));
+        left: calc(40 * var(--u));
+        z-index: 30;
+        min-width: 244px;
+        padding: 8px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(30, 24, 38, 0.1);
+        box-shadow: 0 18px 40px rgba(25, 12, 45, 0.18);
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-6px);
+        transition: opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1), transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.18s;
+      }
+
+      .nav-dropdown.open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+        transition: opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1), transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0s;
+      }
+
+      body.portrait .nav-dropdown {
+        top: calc(74 * var(--u));
+        left: calc(18 * var(--u));
+      }
+
+      .nav-dropdown-right {
+        left: auto;
+        right: calc(40 * var(--u));
+        min-width: 248px;
+      }
+
+      body.portrait .nav-dropdown-right {
+        left: auto;
+        right: calc(18 * var(--u));
+      }
+
+      .nav-dropdown-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 44px;
+        padding: 10px 14px;
+        border: 0;
+        border-radius: 9px;
+        background: transparent;
+        color: #1E1826;
+        font-family: "Archivo", system-ui, sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        text-align: left;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 0.16s ease, color 0.16s ease;
+      }
+
+      .nav-dropdown-item:hover {
+        background: #EFEBF5;
+      }
+
+      .nav-dropdown-item:focus-visible {
+        outline: 2px solid #2D1F3D;
+        outline-offset: 2px;
+      }
+
+      .nav-dropdown-item svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        display: block;
+      }
+
+      .nav-dropdown-sub {
+        margin-left: auto;
+        font-size: 12px;
+        font-weight: 500;
+        color: #5E546B;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .nav-dropdown-divider {
+        height: 1px;
+        margin: 4px 8px;
+        background: rgba(30, 24, 38, 0.08);
+      }
+
+      .cart-whatsapp-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .cart-whatsapp-title {
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.25;
+        color: #1E1826;
+      }
+
+      .cart-whatsapp-phone {
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.3;
+        color: #5E546B;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .scroll-cue {
+        position: absolute;
+        left: 50%;
+        bottom: calc(20 * var(--u));
+        transform: translateX(-50%);
+        z-index: 20;
+        display: inline-flex;
+        align-items: center;
+        gap: calc(6 * var(--u));
+        padding: calc(8 * var(--u)) calc(12 * var(--u));
+        background: transparent;
+        color: var(--ink);
+        opacity: 0.78;
+        font-family: "Archivo", system-ui, sans-serif;
+        font-weight: 600;
+        font-size: max(11px, calc(12 * var(--u)));
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+
+      .scroll-cue:hover {
+        opacity: 1;
+        transform: translate(-50%, 2px);
+      }
+
+      .scroll-cue:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+      }
+
+      .scroll-cue svg {
+        width: max(14px, calc(15 * var(--u)));
+        height: max(14px, calc(15 * var(--u)));
+        display: block;
+      }
+
+      .reviews-section {
+        background: #FAF9F6;
+        color: #1E1826;
+        border-top: 1px solid rgba(30, 24, 38, 0.08);
+        padding: clamp(56px, 7vw, 100px) 24px clamp(64px, 8vw, 108px);
+      }
+
+      .reviews-container {
+        max-width: 1160px;
+        margin: 0 auto;
+      }
+
+      .reviews-header {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 36px;
+      }
+
+      .reviews-kicker {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #5E546B;
+      }
+
+      .reviews-title {
+        margin: 0;
+        font-family: "Dela Gothic One", sans-serif;
+        font-weight: 400;
+        font-size: clamp(28px, 3.6vw, 44px);
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+        color: #1E1826;
+        text-wrap: balance;
+      }
+
+      .reviews-lead {
+        margin: 0;
+        max-width: 62ch;
+        font-size: 16px;
+        line-height: 1.6;
+        color: #4A4256;
+      }
+
+      .reviews-summary {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        padding: 24px 0;
+        margin-bottom: 32px;
+        border-top: 1px solid rgba(30, 24, 38, 0.1);
+        border-bottom: 1px solid rgba(30, 24, 38, 0.1);
+      }
+
+      .summary-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .summary-value {
+        font-family: "Dela Gothic One", sans-serif;
+        font-size: clamp(22px, 2.2vw, 28px);
+        line-height: 1.15;
+        color: #2D1F3D;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .summary-label {
+        font-size: 13px;
+        font-weight: 500;
+        color: #5E546B;
+      }
+
+      .reviews-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+
+      .filter-bar {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        padding: 4px;
+        background: #EFECE6;
+        border-radius: 10px;
+      }
+
+      .filter-btn {
+        min-height: 40px;
+        padding: 8px 16px;
+        border: 0;
+        border-radius: 7px;
+        background: transparent;
+        font-family: "Archivo", system-ui, sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        color: #4A4256;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+      }
+
+      .filter-btn:hover {
+        color: #1E1826;
+      }
+
+      .filter-btn.active {
+        background: #FFFFFF;
+        color: #1E1826;
+        box-shadow: 0 1px 3px rgba(30, 24, 38, 0.08);
+      }
+
+      .filter-btn:focus-visible {
+        outline: 2px solid #2D1F3D;
+        outline-offset: 2px;
+      }
+
+      .reviews-count {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 500;
+        color: #5E546B;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .reviews-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .review-card {
+        background: #FFFFFF;
+        border: 1px solid rgba(30, 24, 38, 0.09);
+        border-radius: 14px;
+        padding: 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .review-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 26px rgba(30, 24, 38, 0.06);
+      }
+
+      .review-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .review-author-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .review-avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: #EFEBF5;
+        color: #34284A;
+        display: grid;
+        place-items: center;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        flex-shrink: 0;
+      }
+
+      .review-author-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+      }
+
+      .review-author {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.25;
+        color: #1E1826;
+      }
+
+      .review-meta {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.35;
+        color: #635970;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .review-stars {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        flex-shrink: 0;
+        color: #C98A1A;
+        padding-top: 2px;
+      }
+
+      .review-stars svg {
+        width: 15px;
+        height: 15px;
+        display: block;
+      }
+
+      .review-quote {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.65;
+        color: #2D2638;
+      }
+
+      .review-topics {
+        margin: auto 0 0 0;
+        padding-top: 14px;
+        border-top: 1px solid rgba(30, 24, 38, 0.07);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        color: #5E546B;
+      }
+
+      .site-footer {
+        background: #FAF9F6;
+        border-top: 1px solid rgba(30, 24, 38, 0.08);
+        padding: 28px 24px 36px;
+      }
+
+      .footer-inner {
+        max-width: 1160px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .footer-copy {
+        margin: 0;
+        font-size: 13px;
+        color: #5E546B;
+      }
+
+      .back-top {
+        min-height: 40px;
+        padding: 8px 16px;
+        border: 1px solid rgba(30, 24, 38, 0.18);
+        border-radius: 8px;
+        background: transparent;
+        font-family: "Archivo", system-ui, sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        color: #1E1826;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.18s ease, border-color 0.18s ease;
+      }
+
+      .back-top:hover {
+        background: #EFECE6;
+        border-color: rgba(30, 24, 38, 0.32);
+      }
+
+      .back-top:focus-visible {
+        outline: 2px solid #2D1F3D;
+        outline-offset: 2px;
+      }
+
+      .footer-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .footer-social {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 40px;
+        padding: 8px 14px;
+        border: 1px solid rgba(30, 24, 38, 0.16);
+        border-radius: 8px;
+        background: transparent;
+        color: #1E1826;
+        font-family: "Archivo", system-ui, sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background-color 0.18s ease, border-color 0.18s ease;
+      }
+
+      .footer-social:hover {
+        background: #EFECE6;
+        border-color: rgba(30, 24, 38, 0.32);
+      }
+
+      .footer-social:focus-visible {
+        outline: 2px solid #2D1F3D;
+        outline-offset: 2px;
+      }
+
+      .footer-social svg {
+        width: 16px;
+        height: 16px;
+        display: block;
+      }
+
+      @media (max-width: 767px) {
+        .reviews-summary {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+
+        .reviews-grid {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+
+        .review-card {
+          padding: 20px;
+        }
+
+        .filter-btn {
+          min-height: 44px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .hero,
+        .scroll-cue,
+        .review-card {
+          transition: none;
+        }
+        .scroll-cue:hover,
+        .review-card:hover {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="hero" id="hero" aria-label="ESTAÇÃO AÇAÍ">
+      <div class="waves"></div>
+      <div class="stage" id="stage">
+        <div class="ring-shadow" id="ringShadow"></div>
+        <div class="ring" id="ring"></div>
+        <h1 class="title" id="title">ESTAÇÃO AÇAÍ</h1>
+        <div class="eyebrow">ARTISAN</div>
+        <p class="flavour" id="flavour">AÇAÍ /<br>BANANA</p>
+        <a
+          class="buy"
+          id="buyBtn"
+          href="https://wa.me/5561998182106"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="BUY NOW — pedir pelo WhatsApp"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 11.5a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.5-4.3A8.5 8.5 0 1 1 20.5 11.5z" />
+            <path d="M9.4 9.1c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.1.2-.2.3-.1.5.3.6.9 1.4 1.6 1.9.7.5 1.3.7 1.6.8.2.1.4 0 .5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.3.4.5 0 .6-.4 1.3-1 1.6-.6.3-1.4.4-2.5.1-1.4-.4-2.9-1.4-4.1-2.6-1.2-1.2-2.1-2.6-2.4-4-.2-.9 0-1.7.4-2.2z" />
+          </svg>
+          <span>BUY NOW</span>
+        </a>
+      </div>
+      <div class="vignette"></div>
+      <button
+        class="nav-btn nav-menu"
+        id="navMenuBtn"
+        type="button"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="navDropdown"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+      <nav class="nav-dropdown" id="navDropdown" aria-label="Menu principal" aria-hidden="true">
+        <a
+          class="nav-dropdown-item"
+          href="https://www.instagram.com/estacao_acai306?igsh=ZTk4bGEwcWZvNDV5"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+            <circle cx="12" cy="12" r="4.2" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Instagram</span>
+          <span class="nav-dropdown-sub">@estacao_acai306</span>
+        </a>
+        <a
+          class="nav-dropdown-item"
+          href="https://wa.me/5561998182106"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 11.5a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.5-4.3A8.5 8.5 0 1 1 20.5 11.5z" />
+            <path d="M9.4 9.1c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.1.2-.2.3-.1.5.3.6.9 1.4 1.6 1.9.7.5 1.3.7 1.6.8.2.1.4 0 .5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.3.4.5 0 .6-.4 1.3-1 1.6-.6.3-1.4.4-2.5.1-1.4-.4-2.9-1.4-4.1-2.6-1.2-1.2-2.1-2.6-2.4-4-.2-.9 0-1.7.4-2.2z" />
+          </svg>
+          <span>WhatsApp</span>
+          <span class="nav-dropdown-sub">(61) 99818-2106</span>
+        </a>
+        <div class="nav-dropdown-divider" role="separator"></div>
+        <a class="nav-dropdown-item" id="menuReviewsLink" href="#avaliacoes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1L3.2 9.4l6.1-.9L12 3z" />
+          </svg>
+          <span>Avaliações</span>
+        </a>
+      </nav>
+      <button
+        class="nav-btn nav-cart"
+        id="navCartBtn"
+        type="button"
+        aria-label="Abrir carrinho"
+        aria-expanded="false"
+        aria-controls="cartDropdown"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 4h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h7.9a1.6 1.6 0 0 0 1.6-1.2L20 8H6.2" />
+          <circle cx="9.5" cy="19.5" r="1.3" />
+          <circle cx="17" cy="19.5" r="1.3" />
+        </svg>
+      </button>
+      <div class="nav-dropdown nav-dropdown-right" id="cartDropdown" role="region" aria-label="Pedidos pelo WhatsApp" aria-hidden="true">
+        <a
+          class="nav-dropdown-item"
+          href="https://wa.me/5561998182106"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 11.5a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.5-4.3A8.5 8.5 0 1 1 20.5 11.5z" />
+            <path d="M9.4 9.1c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.1.2-.2.3-.1.5.3.6.9 1.4 1.6 1.9.7.5 1.3.7 1.6.8.2.1.4 0 .5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.3.4.5 0 .6-.4 1.3-1 1.6-.6.3-1.4.4-2.5.1-1.4-.4-2.9-1.4-4.1-2.6-1.2-1.2-2.1-2.6-2.4-4-.2-.9 0-1.7.4-2.2z" />
+          </svg>
+          <span class="cart-whatsapp-copy">
+            <span class="cart-whatsapp-title">Pedidos pelo WhatsApp</span>
+            <span class="cart-whatsapp-phone">(61) 99818-2106</span>
+          </span>
+        </a>
+      </div>
+      <a class="scroll-cue" href="#avaliacoes" aria-label="Rolar para avaliações dos clientes">
+        <span>Avaliações</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </a>
+    </section>
+
+    <main id="avaliacoes" class="reviews-section" aria-labelledby="reviewsHeading">
+      <div class="reviews-container">
+        <header class="reviews-header">
+          <p class="reviews-kicker">Avaliações verificadas · Recanto das Emas, DF</p>
+          <h2 class="reviews-title" id="reviewsHeading">O QUE DIZEM NOSSOS CLIENTES</h2>
+          <p class="reviews-lead">
+            Opiniões reais de clientes que provaram o açaí artesanal, os sorvetes e o atendimento da Estação Açaí na loja física e no delivery.
+          </p>
+        </header>
+
+        <div class="reviews-summary" aria-label="Resumo das avaliações">
+          <div class="summary-item">
+            <span class="summary-value">5,0 ★</span>
+            <span class="summary-label">Avaliação máxima nas opiniões enviadas</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-value" id="totalReviewsCount">10</span>
+            <span class="summary-label">Avaliações registradas de clientes</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-value">Desde 2020</span>
+            <span class="summary-label">Loja física climatizada e atendimento on-line</span>
+          </div>
+        </div>
+
+        <div class="reviews-controls">
+          <div class="filter-bar" role="group" aria-label="Filtrar avaliações por destaque">
+            <button type="button" class="filter-btn active" data-filter="all">Todas (10)</button>
+            <button type="button" class="filter-btn" data-filter="sabor">Sabor &amp; Qualidade</button>
+            <button type="button" class="filter-btn" data-filter="atendimento">Atendimento</button>
+            <button type="button" class="filter-btn" data-filter="ambiente">Ambiente &amp; Loja</button>
+          </div>
+          <p class="reviews-count" id="reviewsCount">Mostrando 10 de 10 avaliações</p>
+        </div>
+
+        <div class="reviews-grid" id="reviewsGrid"></div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-copy">Estação Açaí · Recanto das Emas, Brasília — DF</p>
+        <div class="footer-actions">
+          <a
+            class="footer-social"
+            href="https://www.instagram.com/estacao_acai306?igsh=ZTk4bGEwcWZvNDV5"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+              <circle cx="12" cy="12" r="4.2" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+            <span>Instagram</span>
+          </a>
+          <a
+            class="footer-social"
+            href="https://wa.me/5561998182106"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.5 11.5a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.5-4.3A8.5 8.5 0 1 1 20.5 11.5z" />
+              <path d="M9.4 9.1c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.1.2-.2.3-.1.5.3.6.9 1.4 1.6 1.9.7.5 1.3.7 1.6.8.2.1.4 0 .5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.3.4.5 0 .6-.4 1.3-1 1.6-.6.3-1.4.4-2.5.1-1.4-.4-2.9-1.4-4.1-2.6-1.2-1.2-2.1-2.6-2.4-4-.2-.9 0-1.7.4-2.2z" />
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+          <button type="button" class="back-top" id="backTop">Voltar ao topo ↑</button>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (() => {
+        'use strict';
+
+        /* PURE_START */
+        const COUPE_FILL = 0.985;
+        const RING_OUTER_R = 462.5;
+        const RING_INNER_R = 354;
+        const RING_CX = 507.5;
+        const RING_CY = 502.5;
+        const BAND = (RING_OUTER_R + RING_INNER_R) / 2 / RING_OUTER_R;
+
+        const FLAVOURS = [
+          {
+            name: 'AÇAÍ /<br>BANANA',
+            bg: '#B7D6C2',
+            ink: '#1F3A2B',
+            shape: 'silhouette',
+            url: '/src/assets/images/acai_copo.png'
+          },
+          {
+            name: 'BARCA DE /<br>AÇAÍ',
+            bg: '#A9CCE3',
+            ink: '#1C354D',
+            shape: 'silhouette',
+            url: '/src/assets/images/acai_barca.png'
+          },
+          {
+            name: 'ROLETA /<br>AÇAÍ',
+            bg: '#D9B6E4',
+            ink: '#3C1D4A',
+            url: '/src/assets/images/acai_roleta.png'
+          },
+          {
+            name: 'OREO & /<br>NUTELLA',
+            bg: '#D8C3B0',
+            ink: '#322118',
+            url: '/src/assets/images/acai_oreo_bowl.png'
+          },
+          {
+            name: 'CONFETI /<br>GRANOLA',
+            bg: '#A8D8CE',
+            ink: '#173A34',
+            shape: 'silhouette',
+            url: '/src/assets/images/acai_confeti_close.png'
+          },
+          {
+            name: 'AÇAÍ /<br>CONFETI',
+            bg: '#F4C983',
+            ink: '#452809',
+            shape: 'silhouette',
+            url: '/src/assets/images/acai_confeti_full.png'
+          },
+          {
+            name: 'SORVETE /<br>FINI',
+            bg: '#9ED4E8',
+            ink: '#163547',
+            shape: 'silhouette',
+            url: '/src/assets/images/sorvete_fini_copo.png'
+          },
+          {
+            name: 'AÇAÍ /<br>CHOCO BIS',
+            bg: '#E6B8AF',
+            ink: '#3D1E19',
+            shape: 'silhouette',
+            url: '/src/assets/images/acai_bis_discos.png'
+          }
+        ];
+
+        const RING_URL =
+          'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_061250_28696685-24a2-408e-8365-47c9b892d5cc.png&w=1024&q=90';
+        const PROPS_URL =
+          'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_061331_a11a52ac-d35b-4489-afdc-0e3d97464d02.png&w=1024&q=90';
+
+        const PROP_BOXES = {
+          cone: [100, 63, 249, 276],
+          rasp: [405, 214, 137, 132],
+          blue: [691, 130, 186, 160],
+          spoonL: [127, 381, 234, 211],
+          spoonR: [658, 380, 233, 218]
+        };
+
+        function hexToRgb(hex) {
+          const clean = hex.replace('#', '');
+          return [
+            parseInt(clean.slice(0, 2), 16),
+            parseInt(clean.slice(2, 4), 16),
+            parseInt(clean.slice(4, 6), 16)
+          ];
+        }
+
+        function lerpColor(hexA, hexB, t) {
+          const a = hexToRgb(hexA);
+          const b = hexToRgb(hexB);
+          const r = Math.round(a[0] + (b[0] - a[0]) * t);
+          const g = Math.round(a[1] + (b[1] - a[1]) * t);
+          const bl = Math.round(a[2] + (b[2] - a[2]) * t);
+          return `rgb(${r}, ${g}, ${bl})`;
+        }
+
+        function easeInOut(x) {
+          if (x <= 0) return 0;
+          if (x >= 1) return 1;
+          const x1 = 0.42;
+          const x2 = 0.58;
+          const ax = 1 - 3 * x2 + 3 * x1;
+          const bx = 3 * x2 - 6 * x1;
+          const cx = 3 * x1;
+
+          let s = x;
+          for (let i = 0; i < 8; i++) {
+            const fx = ((ax * s + bx) * s + cx) * s - x;
+            const dfx = (3 * ax * s + 2 * bx) * s + cx;
+            if (Math.abs(fx) < 1e-7) break;
+            if (Math.abs(dfx) < 1e-6) break;
+            s -= fx / dfx;
+            if (s < 0) s = 0;
+            else if (s > 1) s = 1;
+          }
+          return (3 - 2 * s) * s * s;
+        }
+
+        function computeLayoutMetrics(W, H) {
+          const portrait = W / H < 0.9;
+          let u;
+          let stageW;
+          let stageH;
+          let R;
+          let big;
+          let small;
+          let bowlY;
+          let copyTop = 0;
+          let titleTop = 0;
+
+          if (portrait) {
+            u = Math.min(W / 390, H / 760);
+            stageW = 390;
+            stageH = H / u;
+            R = 222;
+            big = 262;
+            small = 158;
+            const stackH = big + 22 + 138 + 20 + 50;
+            const top = 82;
+            const avail = stageH - 70 - top;
+            bowlY = top + Math.max(0, (avail - stackH) * 0.45) + big / 2;
+            copyTop = bowlY + big / 2 + 22;
+            titleTop = copyTop + 158;
+          } else {
+            u = H < 560 ? Math.min(W / 1440, H / 770) : Math.min(W / 1440, H / 900);
+            stageW = 1440;
+            stageH = 900;
+            R = 430;
+            big = 470;
+            small = 292;
+            bowlY = 418;
+          }
+
+          const cx = stageW / 2;
+          const cy = bowlY - R;
+          const D = (2 * R) / BAND;
+          const titleTargetWidth = portrait ? 350 : 1062;
+
+          let props;
+          if (portrait) {
+            const c = bowlY;
+            const t = Math.max(titleTop, stageH - 170);
+            props = {
+              cone: [-50, c + 150, 104, -14],
+              rasp: [-26, c + 250, 70, 0],
+              blue: [312, c + 170, 96, 0],
+              spoonL: [-44, t + 62, 150, 0],
+              spoonR: [284, t + 62, 150, 0]
+            };
+          } else {
+            props = {
+              cone: [-34, 168, 190, -14],
+              rasp: [34, 340, 118, 0],
+              blue: [1238, 360, 168, 0],
+              spoonL: [86, 760, 210, 0],
+              spoonR: [1146, 760, 210, 0]
+            };
+          }
+
+          return {
+            portrait,
+            u,
+            stageW,
+            stageH,
+            R,
+            big,
+            small,
+            bowlY,
+            copyTop,
+            titleTop,
+            cx,
+            cy,
+            D,
+            titleTargetWidth,
+            props
+          };
+        }
+
+        function computeBowlState(index, p, layout, count = FLAVOURS.length) {
+          let diff = (((index - p) % count) + count) % count;
+          if (diff >= count / 2) diff -= count;
+          const angleDeg = 90 - diff * 72;
+          const angleRad = (angleDeg * Math.PI) / 180;
+          const x = layout.cx + layout.R * Math.cos(angleRad);
+          const y = layout.cy + layout.R * Math.sin(angleRad);
+          const ad = Math.abs(diff);
+          const minScale = layout.small / layout.big;
+          const scale = ad <= 1 ? 1 + (minScale - 1) * ad : minScale - (ad - 1) * 0.08;
+          const rotation = diff === 0 ? 0 : -diff * 72;
+          const z = 4 + Math.round(100 - ad * 20);
+          const visible = ad <= 2.3;
+          return { diff, angleDeg, x, y, ad, scale, rotation, z, visible };
+        }
+
+        const REVIEWS = [
+          {
+            author: 'Thay Mendes',
+            initials: 'TM',
+            meta: '8 avaliações · 2 meses atrás',
+            rating: 5,
+            categories: ['atendimento', 'ambiente'],
+            topics: ['Cliente desde 2020', 'Atendimento on-line', 'Ambiente familiar'],
+            text: 'Sou cliente do EA desde 2020 e o atendimento on-line e produto sempre estiveram excelentes. Estive visitando a loja física há um mês e que experiência boa! Ambiente familiar, climatizado, música ambiente, instagramável...'
+          },
+          {
+            author: 'lahis santana',
+            initials: 'LS',
+            meta: '1 avaliação · 3 meses atrás',
+            rating: 5,
+            categories: ['sabor', 'atendimento'],
+            topics: ['Ingredientes fresquinhos', 'Educação e atenção', 'Loja organizada'],
+            text: 'Amei a experiência! Açaí delicioso, bem caprichado e com ingredientes fresquinhos. O atendimento foi excelente, todos muito educados e atenciosos. A loja é organizada e o pedido chegou super bem preparado. Com certeza vou voltar e recomendo muito! 😍💜'
+          },
+          {
+            author: 'Emilly',
+            initials: 'E',
+            meta: '4 avaliações · 3 meses atrás',
+            rating: 5,
+            categories: ['sabor', 'ambiente'],
+            topics: ['Sabor incrível', 'Local aconchegante', 'Recanto das Emas'],
+            text: 'Salva muito, nesses dias de calor principalmente. O açaí é uma delícia e o local super aconchegante. Estávamos precisando de lugares assim no nosso Recanto. Parabéns pelo capricho e pelo sabor incrível.'
+          },
+          {
+            author: 'joao Vitor',
+            initials: 'JV',
+            meta: '4 avaliações · 3 meses atrás',
+            rating: 5,
+            categories: ['sabor', 'atendimento', 'ambiente'],
+            topics: ['Açaí, sorvete e milk-shake', 'Atendimento de excelência', 'Limpeza e organização'],
+            text: 'Quem falar ao contrário descordo… Gostei muito da experiência que tive nesse estabelecimento, tudo bem limpo, organizado, atendimento de excelência e sem contar o melhor açaí, sorvete e o milk shake melhor da cidade, estão de parabéns👏'
+          },
+          {
+            author: 'Emilly Milly',
+            initials: 'EM',
+            meta: '2 avaliações · 3 meses atrás',
+            rating: 5,
+            categories: ['sabor'],
+            topics: ['Sabor incomparável', 'Melhor de Bsb'],
+            text: 'Eu nunca provei um açaí que chegasse perto desse gente. Provem sem medo pq é de longe o melhor de Bsb.'
+          },
+          {
+            author: 'Patricia Carrelo',
+            initials: 'PC',
+            meta: '8 avaliações · 2 fotos · um mês atrás',
+            rating: 5,
+            categories: ['sabor', 'atendimento'],
+            topics: ['Açaí e acompanhamentos', 'Atendimento nota 10'],
+            text: 'Adorei muito bom esse açaí e os outras coisas o atendimento 10'
+          },
+          {
+            author: 'paulo henrique',
+            initials: 'PH',
+            meta: '4 avaliações · um ano atrás',
+            rating: 5,
+            categories: ['sabor'],
+            topics: ['Açaí artesanal puro', 'Polpa granulada', 'Ótimo custo-benefício'],
+            text: 'O acai e mais puro, e servido com exelente visual, preco pela qualidade e muito barato, posso falar que é um acai artesanal. A polpa nao e aquosa, e bem granulada e com cor bem escura...'
+          },
+          {
+            author: 'Thainara Maria',
+            initials: 'TM',
+            meta: '5 avaliações · 3 fotos · 10 meses atrás',
+            rating: 5,
+            categories: ['sabor', 'atendimento', 'ambiente'],
+            topics: ['Estrutura física', 'Excelente atendimento', 'Preço acessível'],
+            text: 'nós estávamos precisando de uma loja dessa! excelente estrutura física, excelente atendimento e o açai é extremamente gostoso e o preço é acessível.'
+          },
+          {
+            author: 'Panorama Distrital',
+            initials: 'PD',
+            meta: '14 avaliações · 2 fotos · 10 meses atrás',
+            rating: 5,
+            categories: ['sabor', 'atendimento', 'ambiente'],
+            topics: ['Atendimento excelente', 'Recanto das Emas e região'],
+            text: 'Atendimento excelente e um açaí simplesmente incrível, sem dúvidas entre os melhores do Recanto das Emas e região.'
+          },
+          {
+            author: 'duda pkrl',
+            initials: 'DP',
+            meta: '1 avaliação · um mês atrás',
+            rating: 5,
+            categories: ['sabor'],
+            topics: ['Recomendação', 'Açaí maravilhoso'],
+            text: 'Açaí simplesmente maravilhoso, indico muito 🫶🏼'
+          }
+        ];
+
+        function filterReviews(list, category) {
+          if (!category || category === 'all') return list;
+          return list.filter((item) => item.categories.includes(category));
+        }
+        /* PURE_END */
+
+        const heroEl = document.getElementById('hero');
+        const stageEl = document.getElementById('stage');
+        const ringShadowEl = document.getElementById('ringShadow');
+        const ringEl = document.getElementById('ring');
+        const titleEl = document.getElementById('title');
+        const eyebrowEl = document.querySelector('.eyebrow');
+        const flavourEl = document.getElementById('flavour');
+
+        const bowls = [];
+        const propsEls = {};
+        const startParam = Number(new URLSearchParams(window.location.search).get('start'));
+        let step = Number.isFinite(startParam) && startParam >= 0 ? Math.floor(startParam) % FLAVOURS.length : 0;
+        let layout = null;
+        let currentPosition = step;
+        let lastDisplayedFlavour = -1;
+        let phaseStart = null;
+        let lastNow = null;
+
+        const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let reducedMotion = reducedMotionQuery.matches;
+        reducedMotionQuery.addEventListener('change', (ev) => {
+          reducedMotion = ev.matches;
+        });
+
+        function preloadImage(url) {
+          return new Promise((resolve) => {
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = () => resolve(img);
+            img.onerror = () => resolve(img);
+            img.src = url;
+          });
+        }
+
+        function buildStageElements() {
+          for (let i = 0; i < FLAVOURS.length; i++) {
+            const isSilhouette = FLAVOURS[i].shape === 'silhouette';
+            const shadow = document.createElement('div');
+            shadow.className = 'coupe-shadow';
+            if (isSilhouette) shadow.style.display = 'none';
+            stageEl.insertBefore(shadow, eyebrowEl);
+
+            const img = document.createElement('img');
+            img.className = isSilhouette ? 'coupe silhouette' : 'coupe';
+            img.crossOrigin = 'anonymous';
+            img.alt = '';
+            img.decoding = 'async';
+            img.src = FLAVOURS[i].url;
+            stageEl.insertBefore(img, eyebrowEl);
+
+            bowls.push({ shadow, img, isSilhouette });
+          }
+
+          Object.keys(PROP_BOXES).forEach((key) => {
+            const el = document.createElement('div');
+            el.className = 'prop';
+            el.style.backgroundImage = `url("${PROPS_URL}")`;
+            stageEl.insertBefore(el, eyebrowEl);
+            propsEls[key] = el;
+          });
+        }
+
+        function applyLayout() {
+          const W = window.innerWidth;
+          const H = window.innerHeight;
+          layout = computeLayoutMetrics(W, H);
+
+          const root = document.documentElement;
+          root.style.setProperty('--u', `${layout.u}px`);
+          root.style.setProperty('--hs', String(layout.stageH));
+          root.style.setProperty('--copy-top', String(layout.copyTop));
+          root.style.setProperty('--title-top', String(layout.titleTop));
+          document.body.classList.toggle('portrait', layout.portrait);
+
+          const { u, D, big } = layout;
+          const ringPx = D * u;
+          const k = D / (2 * RING_OUTER_R);
+          const ri = (D / 2) * (RING_INNER_R / RING_OUTER_R) * u;
+          const ro = (D / 2) * u;
+
+          ringEl.style.width = `${ringPx}px`;
+          ringEl.style.height = `${ringPx}px`;
+          ringEl.style.backgroundImage = `url("${RING_URL}")`;
+          ringEl.style.backgroundSize = `${1024 * k * u}px ${1024 * k * u}px`;
+          ringEl.style.backgroundPosition = `${(D / 2 - RING_CX * k) * u}px ${(D / 2 - RING_CY * k) * u}px`;
+          const maskValue = `radial-gradient(circle closest-side, transparent ${ri - 1}px, #000 ${ri + 0.5}px, #000 ${ro - 1.5}px, transparent ${ro}px)`;
+          ringEl.style.maskImage = maskValue;
+          ringEl.style.webkitMaskImage = maskValue;
+
+          ringShadowEl.style.width = `${ringPx}px`;
+          ringShadowEl.style.height = `${ringPx}px`;
+          ringShadowEl.style.transform = `translate(${(layout.cx - D / 2) * u}px, ${(layout.cy - D / 2 + 10) * u}px)`;
+          ringShadowEl.style.background = `radial-gradient(circle closest-side, transparent ${ri - 10 * u}px, rgba(25,12,45,.16) ${ri + 6 * u}px, rgba(25,12,45,.16) ${ro - 4 * u}px, transparent ${ro + 14 * u}px)`;
+
+          const coupeSizePx = (big / COUPE_FILL) * u;
+          const shadowSizePx = 1.12 * big * u;
+          for (let i = 0; i < bowls.length; i++) {
+            bowls[i].img.style.width = `${coupeSizePx}px`;
+            bowls[i].img.style.height = `${coupeSizePx}px`;
+            bowls[i].shadow.style.width = `${shadowSizePx}px`;
+            bowls[i].shadow.style.height = `${shadowSizePx}px`;
+          }
+
+          Object.keys(PROP_BOXES).forEach((key) => {
+            const [boxX, boxY, boxW, boxH] = PROP_BOXES[key];
+            const [px, py, w, rot] = layout.props[key];
+            const s = w / boxW;
+            const el = propsEls[key];
+            el.style.width = `${w * u}px`;
+            el.style.height = `${boxH * s * u}px`;
+            el.style.backgroundSize = `${1024 * s * u}px ${688 * s * u}px`;
+            el.style.backgroundPosition = `${-boxX * s * u}px ${-boxY * s * u}px`;
+            el.style.transform = `translate(${px * u}px, ${py * u}px) rotate(${rot}deg)`;
+          });
+
+          titleEl.style.fontSize = '100px';
+          const measured = titleEl.getBoundingClientRect().width;
+          if (measured > 0) {
+            const fitted = (100 * (layout.titleTargetWidth * u)) / measured;
+            titleEl.style.fontSize = `${fitted}px`;
+          }
+
+          renderFrame(currentPosition);
+        }
+
+        function renderFrame(p) {
+          if (!layout) return;
+          currentPosition = p;
+          const { u, D, big, cx, cy } = layout;
+          const n = FLAVOURS.length;
+
+          const cur = ((Math.floor(p) % n) + n) % n;
+          const next = (cur + 1) % n;
+          const t = p - Math.floor(p);
+
+          const bg = t === 0 ? FLAVOURS[cur].bg : lerpColor(FLAVOURS[cur].bg, FLAVOURS[next].bg, t);
+          const ink = t === 0 ? FLAVOURS[cur].ink : lerpColor(FLAVOURS[cur].ink, FLAVOURS[next].ink, t);
+
+          heroEl.style.background = bg;
+          document.documentElement.style.setProperty('--bg', bg);
+          document.documentElement.style.setProperty('--ink', ink);
+
+          let showIndex;
+          let textOpacity;
+          let textOffsetY;
+          if (t < 0.5) {
+            showIndex = cur;
+            textOpacity = 1 - 2 * t;
+            textOffsetY = -2 * t * 8 * u;
+          } else {
+            showIndex = next;
+            textOpacity = 1 - 2 * (1 - t);
+            textOffsetY = 2 * (1 - t) * 8 * u;
+          }
+
+          if (showIndex !== lastDisplayedFlavour) {
+            lastDisplayedFlavour = showIndex;
+            flavourEl.innerHTML = FLAVOURS[showIndex].name;
+          }
+          flavourEl.style.opacity = String(textOpacity);
+          flavourEl.style.transform = `translateY(${textOffsetY}px)`;
+
+          ringEl.style.transform = `translate(${(cx - D / 2) * u}px, ${(cy - D / 2) * u}px) rotate(${p * 72}deg)`;
+
+          const coupeSize = big / COUPE_FILL;
+          const shadowSize = 1.12 * big;
+          for (let i = 0; i < bowls.length; i++) {
+            const st = computeBowlState(i, p, layout, n);
+            bowls[i].img.style.visibility = st.visible ? 'visible' : 'hidden';
+            bowls[i].img.style.zIndex = String(st.z);
+            bowls[i].img.style.transform = `translate(${(st.x - coupeSize / 2) * u}px, ${(st.y - coupeSize / 2) * u}px) scale(${st.scale}) rotate(${st.rotation}deg)`;
+
+            if (!bowls[i].isSilhouette) {
+              bowls[i].shadow.style.visibility = st.visible ? 'visible' : 'hidden';
+              bowls[i].shadow.style.zIndex = String(st.z - 1);
+              bowls[i].shadow.style.transform = `translate(${(st.x - shadowSize / 2) * u}px, ${(st.y - shadowSize / 2 + 0.05 * big * st.scale) * u}px) scale(${st.scale})`;
+            }
+          }
+        }
+
+        function tick(now) {
+          const HOLD = reducedMotion ? 3000 : 1400;
+          const TURN = reducedMotion ? 1 : 500;
+          const PERIOD = HOLD + TURN;
+
+          if (phaseStart === null) {
+            phaseStart = now;
+            lastNow = now;
+          } else {
+            const gap = now - lastNow;
+            if (gap > 250) {
+              phaseStart += gap;
+            }
+            lastNow = now;
+          }
+
+          let e = now - phaseStart;
+          while (e >= PERIOD) {
+            step += 1;
+            phaseStart += PERIOD;
+            e = now - phaseStart;
+          }
+
+          let p;
+          if (reducedMotion || e < HOLD) {
+            p = step;
+          } else {
+            p = step + easeInOut((e - HOLD) / TURN);
+          }
+
+          renderFrame(p);
+          requestAnimationFrame(tick);
+        }
+
+        const reviewsGridEl = document.getElementById('reviewsGrid');
+        const reviewsCountEl = document.getElementById('reviewsCount');
+        const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+        const backTopBtn = document.getElementById('backTop');
+        const navMenuBtn = document.querySelector('.nav-menu');
+        const navCartBtn = document.querySelector('.nav-cart');
+        const reviewsSectionEl = document.getElementById('avaliacoes');
+
+        function renderReviews(category) {
+          const items = filterReviews(REVIEWS, category);
+          reviewsGridEl.replaceChildren();
+
+          const starSvg =
+            '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.447a1 1 0 0 0-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.539 1.118l-3.367-2.447a1 1 0 0 0-1.176 0l-3.367 2.447c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 0 0-.364-1.118L2.063 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 0 0 .95-.69l1.286-3.957z"/></svg>';
+
+          items.forEach((review) => {
+            const card = document.createElement('article');
+            card.className = 'review-card';
+
+            const head = document.createElement('div');
+            head.className = 'review-head';
+
+            const authorWrap = document.createElement('div');
+            authorWrap.className = 'review-author-wrap';
+
+            const avatar = document.createElement('div');
+            avatar.className = 'review-avatar';
+            avatar.setAttribute('aria-hidden', 'true');
+            avatar.textContent = review.initials;
+
+            const authorMeta = document.createElement('div');
+            authorMeta.className = 'review-author-meta';
+
+            const author = document.createElement('h3');
+            author.className = 'review-author';
+            author.textContent = review.author;
+
+            const meta = document.createElement('p');
+            meta.className = 'review-meta';
+            meta.textContent = review.meta;
+
+            authorMeta.appendChild(author);
+            authorMeta.appendChild(meta);
+            authorWrap.appendChild(avatar);
+            authorWrap.appendChild(authorMeta);
+
+            const stars = document.createElement('div');
+            stars.className = 'review-stars';
+            stars.setAttribute('aria-label', `${review.rating} de 5 estrelas`);
+            stars.innerHTML = starSvg.repeat(review.rating);
+
+            head.appendChild(authorWrap);
+            head.appendChild(stars);
+
+            const quote = document.createElement('blockquote');
+            quote.className = 'review-quote';
+            quote.textContent = review.text;
+
+            const topics = document.createElement('p');
+            topics.className = 'review-topics';
+            topics.textContent = review.topics.join(' · ');
+
+            card.appendChild(head);
+            card.appendChild(quote);
+            card.appendChild(topics);
+            reviewsGridEl.appendChild(card);
+          });
+
+          reviewsCountEl.textContent = `Mostrando ${items.length} de ${REVIEWS.length} avaliações`;
+        }
+
+        filterBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            filterBtns.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderReviews(btn.dataset.filter || 'all');
+          });
+        });
+
+        const navDropdownEl = document.getElementById('navDropdown');
+        const cartDropdownEl = document.getElementById('cartDropdown');
+        const menuReviewsLinkEl = document.getElementById('menuReviewsLink');
+
+        function setMenuOpen(open) {
+          if (open) setCartOpen(false);
+          navDropdownEl.classList.toggle('open', open);
+          navDropdownEl.setAttribute('aria-hidden', String(!open));
+          navMenuBtn.setAttribute('aria-expanded', String(open));
+          navMenuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+        }
+
+        function setCartOpen(open) {
+          if (open && navDropdownEl.classList.contains('open')) {
+            navDropdownEl.classList.remove('open');
+            navDropdownEl.setAttribute('aria-hidden', 'true');
+            navMenuBtn.setAttribute('aria-expanded', 'false');
+            navMenuBtn.setAttribute('aria-label', 'Abrir menu');
+          }
+          cartDropdownEl.classList.toggle('open', open);
+          cartDropdownEl.setAttribute('aria-hidden', String(!open));
+          navCartBtn.setAttribute('aria-expanded', String(open));
+          navCartBtn.setAttribute('aria-label', open ? 'Fechar carrinho' : 'Abrir carrinho');
+        }
+
+        function scrollToReviews() {
+          setMenuOpen(false);
+          setCartOpen(false);
+          reviewsSectionEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+        }
+
+        navMenuBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          setMenuOpen(!navDropdownEl.classList.contains('open'));
+        });
+        navCartBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          setCartOpen(!cartDropdownEl.classList.contains('open'));
+        });
+        menuReviewsLinkEl.addEventListener('click', (ev) => {
+          ev.preventDefault();
+          scrollToReviews();
+        });
+        document.addEventListener('click', (ev) => {
+          if (
+            navDropdownEl.classList.contains('open') &&
+            !navDropdownEl.contains(ev.target) &&
+            !navMenuBtn.contains(ev.target)
+          ) {
+            setMenuOpen(false);
+          }
+          if (
+            cartDropdownEl.classList.contains('open') &&
+            !cartDropdownEl.contains(ev.target) &&
+            !navCartBtn.contains(ev.target)
+          ) {
+            setCartOpen(false);
+          }
+        });
+        document.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Escape') {
+            if (navDropdownEl.classList.contains('open')) {
+              setMenuOpen(false);
+              navMenuBtn.focus();
+            }
+            if (cartDropdownEl.classList.contains('open')) {
+              setCartOpen(false);
+              navCartBtn.focus();
+            }
+          }
+        });
+        backTopBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+        });
+
+        renderReviews('all');
+
+        async function init() {
+          const urls = [
+            ...FLAVOURS.map((f) => f.url),
+            RING_URL,
+            PROPS_URL
+          ];
+          await Promise.all([
+            document.fonts.ready,
+            ...urls.map(preloadImage)
+          ]);
+
+          buildStageElements();
+          applyLayout();
+          window.addEventListener('resize', applyLayout);
+
+          requestAnimationFrame(() => {
+            heroEl.classList.add('ready');
+            requestAnimationFrame(tick);
+          });
+        }
+
+        init();
+      })();
+    </script>
+  </body>
+</html>
